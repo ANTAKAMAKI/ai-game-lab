@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edeaff">
+  <title>AI 游戏实验室 · 深海拾光</title>
+  <meta name="description" content="开着小猫潜艇，躲开粉色水母，收集 12 颗星星。手机和电脑都能直接玩的像素小游戏。">
+  <meta property="og:title" content="深海拾光 · AI 游戏实验室">
+  <meta property="og:description" content="开着小猫潜艇潜入深海，试试多久能集齐 12 颗星星！">
+  <meta property="og:image" content="https://antakamaki.github.io/ai-game-lab/assets/cover.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/flask.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/abyss.webp" as="image">
+  <link rel="stylesheet" href="lab.css">
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <main>
+    <header>
+      <h1>
+        <img src="assets/flask.svg" alt="">
+        <span>AI 游戏实验室<canvas id="wordmark" aria-hidden="true"></canvas></span>
+      </h1>
+      <nav aria-label="游戏工具">
+        <button type="button" id="instructions" aria-haspopup="dialog" aria-label="玩法说明">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>
+          <span>玩法说明</span>
+        </button>
+        <button type="button" id="share" class="primary" aria-label="分享游戏">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18.5" cy="5" r="3"/><circle cx="18.5" cy="19" r="3"/><path d="m8 10.5 7.5-4m-7.5 7 7.5 4"/></svg>
+          <span>分享游戏</span>
+        </button>
+      </nav>
+    </header>
+    <section class="console" aria-label="深海拾光">
+      <iframe id="player" title="深海拾光 · STAR TIDE" src="star-tide.html" allow="fullscreen" allowfullscreen></iframe>
+      <div class="panel">
+        <span class="power" aria-hidden="true">POWER</span>
+        <div class="controls">
+          <span class="keys"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 或 <kbd>WASD</kbd> 移动</span>
+          <span class="drag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>拖动潜艇</span>
+          <span class="keys"><kbd>P</kbd> 暂停</span>
+        </div>
+        <span class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </section>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog">
+      <h2 id="guideTitle">玩法说明</h2>
+      <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <ul>
+        <li><img src="assets/sub.png" alt="">用方向键或 WASD 移动。也可以用手指或鼠标按住画面，带着潜艇游动。</li>
+        <li><img src="assets/star.png" alt="">碰到星星就能收集。集齐 12 颗即可通关，时间越短越好。</li>
+        <li><img src="assets/jelly.png" alt="">每局有 3 颗心。碰到粉色水母会失去 1 颗心，记得绕开它们。</li>
+      </ul>
+      <p>按 P 或点右上角的暂停键可以休息。最佳成绩保存在当前浏览器里。</p>
+      <button class="primary confirm">知道了</button>
+    </form>
+  </dialog>
+  <dialog id="linkBox" aria-labelledby="linkTitle">
+    <form method="dialog">
+      <h2 id="linkTitle">分享游戏</h2>
+      <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <p>复制下面的链接，邀请朋友一起挑战。</p>
+      <input id="link" aria-label="游戏链接" readonly>
+    </form>
+  </dialog>
+  <div role="status" id="notice"></div>
+</body>
+</html>
